@@ -1,0 +1,32 @@
+name: Generar Calendario Black Friday
+
+on:
+  schedule:
+    # Se ejecuta el 1 de enero a las 01:00 UTC
+    - cron: '0 1 1 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar-bf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Ejecutar script de Black Friday (1 año vista)
+        run: |
+          chmod +x scripts/black_friday.sh
+          ./scripts/black_friday.sh "calendarios/black_friday.ics" "Black Friday"
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calendarios/black_friday.ics
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar calendario Black Friday"
+            git push
+          fi

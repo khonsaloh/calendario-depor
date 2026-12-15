@@ -1,0 +1,32 @@
+name: Generar Festivos Modulares
+
+on:
+  schedule:
+    - cron: '0 2 1 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar-calendarios:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar archivos .ics separados en calendarios/
+        run: |
+          mkdir -p calendarios
+          chmod +x scripts/festivos_modular.sh
+          ./scripts/festivos_modular.sh "calendarios/semana_santa.ics" "Semana Santa" -v -p -l 10
+          ./scripts/festivos_modular.sh "calendarios/carnaval.ics" "Carnaval" -c -l 10
+          ./scripts/festivos_modular.sh "calendarios/fiestas_locales.ics" "Fiestas Locales" -a -m -l 10
+
+      - name: Guardar archivos en GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add calendarios/*.ics
+          git commit -m "Actualizar calendarios festivos modulares" || exit 0
+          git push

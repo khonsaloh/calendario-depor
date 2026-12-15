@@ -1,0 +1,129 @@
+name: Generar Festivos Galicia y Nacionales
+
+on:
+  schedule:
+    # Ejecucion principal: 1 de diciembre a las 02:00 UTC (genera el año siguiente recien aprobado)
+    - cron: '0 2 1 12 *'
+    # Respaldo: 2 de enero a las 02:00 UTC (solo actua si diciembre fallo y falta el año nuevo)
+    - cron: '0 2 2 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar-festivos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar calendarios/festivos_galicia.ics (1 año oficial)
+        run: |
+          mkdir -p calendarios
+          python3 - << 'EOF'
+          import urllib.request
+          import json
+          import os
+          import sys
+          import time
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+
+          ahora_madrid = datetime.now(ZoneInfo("Europe/Madrid"))
+          # Si se ejecuta en diciembre, genera el año siguiente; el resto del año genera el año en curso
+          anio_objetivo = ahora_madrid.year + 1 if ahora_madrid.month == 12 else ahora_madrid.year
+          archivo_salida = "calendarios/festivos_galicia.ics"
+
+          # Comprobacion inteligente para el respaldo de enero:
+          if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and ahora_madrid.month == 1 and os.path.exists(archivo_salida):
+              with open(archivo_salida, encoding="utf-8") as f_existente:
+                  contenido_existente = f_existente.read()
+              if contenido_existente.count(f"DTSTART;VALUE=DATE:{anio_objetivo}") >= 10:
+                  print(f"OK: El calendario ya contiene los festivos oficiales de {anio_objetivo}. Nada que hacer.")
+                  sys.exit(0)
+
+          headers = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+              "Accept": "application/json"
+          }
+
+          def obtener_festivos_anio(anio):
+              url = f"https://date.nager.at/api/v3/PublicHolidays/{anio}/ES"
+              for intento in range(3):
+                  try:
+                      req = urllib.request.Request(url, headers=headers)
+                      with urllib.request.urlopen(req, timeout=15) as resp:
+                          return json.loads(resp.read().decode("utf-8")), True
+                  except Exception as e:
+                      print(f"Aviso consultando {anio} (intento {intento + 1}): {e}")
+                      if intento < 2:
+                          time.sleep(3)
+              return [], False
+
+          datos, ok = obtener_festivos_anio(anio_objetivo)
+          if not ok or not datos:
+              print("ERROR: No se pudieron obtener festivos de la API. Se conserva el archivo anterior intacto.")
+              sys.exit(0)
+
+          eventos_guardados = []
+          for item in datos:
+              counties = item.get("counties")
+              if counties is None or "ES-GA" in counties:
+                  fecha_str = item.get("date", "")
+                  nombre = item.get("localName") or item.get("name") or "Festivo"
+                  ambito = "Festivo Nacional" if counties is None else "Festivo Galicia"
+                  if fecha_str:
+                      eventos_guardados.append((fecha_str, nombre, ambito))
+
+          if not eventos_guardados:
+              print("ERROR: Lista de festivos vacia. Se conserva el archivo anterior.")
+              sys.exit(0)
+
+          lineas = [
+              "BEGIN:VCALENDAR",
+              "VERSION:2.0",
+              "PRODID:-//Festivos Galicia y Nacionales//Calendario Automatico//ES",
+              "CALSCALE:GREGORIAN",
+              "METHOD:PUBLISH",
+              "X-WR-CALNAME:Festivos Galicia",
+              "X-WR-TIMEZONE:Europe/Madrid"
+          ]
+
+          dtstamp_actual = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+          vistos = set()
+
+          for fecha_str, nombre, ambito in sorted(eventos_guardados):
+              clave = f"{fecha_str}-{nombre}"
+              if clave in vistos:
+                  continue
+              vistos.add(clave)
+              fecha_ics = fecha_str.replace("-", "")
+              slug_uid = "".join(c for c in nombre.lower() if c.isalnum())[:24]
+              lineas.extend([
+                  "BEGIN:VEVENT",
+                  f"UID:festivo-{fecha_ics}-{slug_uid}@github.actions",
+                  f"DTSTAMP:{dtstamp_actual}",
+                  f"DTSTART;VALUE=DATE:{fecha_ics}",
+                  f"SUMMARY:🎉 {nombre}",
+                  f"DESCRIPTION:{ambito} (Oficial BOE / DOG)",
+                  "TRANSP:TRANSPARENT",
+                  "STATUS:CONFIRMED",
+                  "END:VEVENT"
+              ])
+              print(f"Guardado: {fecha_str} -> 🎉 {nombre} ({ambito})")
+
+          lineas.append("END:VCALENDAR")
+          salto = chr(10)
+          with open(archivo_salida, "w", encoding="utf-8") as f:
+              f.write(salto.join(lineas) + salto)
+
+          print(f"Total festivos oficiales de {anio_objetivo} escritos en {archivo_salida}: {len(vistos)}")
+          EOF
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add calendarios/festivos_galicia.ics
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualizar festivos Galicia y nacionales" && git push)

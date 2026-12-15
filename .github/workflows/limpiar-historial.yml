@@ -1,0 +1,26 @@
+name: Limpiar Historial
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  resetear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Dejar historial en 1 solo commit en master
+        run: |
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git checkout --orphan limpio
+          git add -A
+          git commit -m "Version inicial limpia"
+          git branch -D master
+          git branch -m master
+          git push -f origin master

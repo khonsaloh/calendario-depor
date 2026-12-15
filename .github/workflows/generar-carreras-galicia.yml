@@ -1,0 +1,132 @@
+name: Generar Calendario Carreras Galicia
+
+on:
+  schedule:
+    # Se ejecuta cada lunes a las 05:00 (hora peninsular)
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar-carreras:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Extraer carreras de Galicia y generar ICS
+        run: |
+          mkdir -p calendarios
+          python3 - << 'EOF'
+          import urllib.request
+          import json
+          import re
+          from datetime import datetime, timezone
+
+          meses = {
+              "ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6,
+              "jul": 7, "ago": 8, "sep": 9, "oct": 10, "nov": 11, "dic": 12
+          }
+
+          headers = {
+              "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
+              "Accept-Language": "es-ES,es;q=0.9"
+          }
+
+          eventos = []
+          urls = [
+              "https://carrerasengalicia.com/carreras/tipo/popular",
+              "https://carrerasengalicia.com/carreras/tipo/trail"
+          ]
+
+          for url in urls:
+              try:
+                  req = urllib.request.Request(url, headers=headers)
+                  html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
+                  # Busca enlaces a fichas de carreras (/carreras/...)
+                  enlaces = set(re.findall(r'href="(/carreras/[a-z0-9-]+)"', html))
+                  for ruta in sorted(enlaces):
+                      if any(x in ruta for x in ["/tipo/", "/provincia/", "/concello/", "/mes/"]):
+                          continue
+                      try:
+                          f_url = f"https://carrerasengalicia.com{ruta}"
+                          f_req = urllib.request.Request(f_url, headers=headers)
+                          f_html = urllib.request.urlopen(f_req, timeout=15).read().decode("utf-8", errors="ignore")
+                          # Extrae JSON-LD oficial de evento si esta presente
+                          ld_matches = re.findall(r'<script type="application/ld\+json">(.*?)</script>', f_html, re.DOTALL)
+                          for raw_ld in ld_matches:
+                              data = json.loads(raw_ld.strip())
+                              items = data if isinstance(data, list) else [data]
+                              for item in items:
+                                  if item.get("@type") in ["SportsEvent", "Event"]:
+                                      nombre = item.get("name", "").strip()
+                                      inicio = item.get("startDate", "").strip()
+                                      lugar = ""
+                                      loc = item.get("location", {})
+                                      if isinstance(loc, dict):
+                                          addr = loc.get("address", {})
+                                          if isinstance(addr, dict):
+                                              lugar = f"{addr.get('addressLocality', '')} ({addr.get('addressRegion', '')})".strip(" ()")
+                                          elif isinstance(addr, str):
+                                              lugar = addr
+                                      if nombre and inicio:
+                                          eventos.append((ruta, nombre, inicio, lugar, f_url))
+                      except Exception:
+                          continue
+              except Exception as e:
+                  print(f"Aviso leyendo {url}: {e}")
+
+          dtstamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+          lineas = [
+              "BEGIN:VCALENDAR",
+              "VERSION:2.0",
+              "PRODID:-//Carreras Galicia//Calendario Automatico//ES",
+              "CALSCALE:GREGORIAN",
+              "METHOD:PUBLISH",
+              "X-WR-CALNAME:Carreras Galicia",
+              "X-WR-TIMEZONE:Europe/Madrid"
+          ]
+
+          vistos = set()
+          for ruta, nombre, inicio, lugar, f_url in eventos:
+              if ruta in vistos:
+                  continue
+              vistos.add(ruta)
+              fecha_limpia = inicio[:10].replace("-", "")
+              if len(fecha_limpia) != 8 or not fecha_limpia.isdigit():
+                  continue
+              # Dia siguiente para evento de dia completo
+              dt_ini = datetime.strptime(fecha_limpia, "%Y%m%d")
+              dt_fin = dt_ini.fromordinal(dt_ini.toordinal() + 1)
+              fecha_fin = dt_fin.strftime("%Y%m%d")
+
+              slug = re.sub(r'[^a-zA-Z0-9]', '-', ruta).strip('-')
+              lineas.extend([
+                  "BEGIN:VEVENT",
+                  f"UID:carrera-{slug}@github.actions",
+                  f"DTSTAMP:{dtstamp}",
+                  f"DTSTART;VALUE=DATE:{fecha_limpia}",
+                  f"DTEND;VALUE=DATE:{fecha_fin}",
+                  f"SUMMARY:🏃 {nombre}",
+                  f"DESCRIPTION:Inscripcion e info: {f_url}",
+                  f"LOCATION:{lugar}",
+                  "STATUS:CONFIRMED",
+                  "TRANSP:TRANSPARENT",
+                  "END:VEVENT"
+              ])
+
+          lineas.append("END:VCALENDAR")
+          with open("calendarios/carreras_galicia.ics", "w", encoding="utf-8") as f:
+              f.write(chr(10).join(lineas) + chr(10))
+
+          print(f"Total carreras exportadas: {len(vistos)}")
+          EOF
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add calendarios/carreras_galicia.ics
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualizar carreras de Galicia" && git push)

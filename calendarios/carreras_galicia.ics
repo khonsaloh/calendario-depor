@@ -1,0 +1,503 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Carreras Galicia//Calendario Automatico//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Carreras Galicia
+X-WR-TIMEZONE:Europe/Madrid
+BEGIN:VEVENT
+UID:carrera-carreras-32o-san-silvestre-club-fluvial-2026-12-31@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:🏃 32o San Silvestre Club Fluvial 2026
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/32o-san-silvestre-club-fluvial-2026-12-31
+LOCATION:Club Fluvial (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-do-nadal-san-cibrao-das-vinas-2026-12-20@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:🏃 Carreira do Nadal San Cibrao das Viñas
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-do-nadal-san-cibrao-das-vinas-2026-12-20
+LOCATION:San Cibrao das Viñas (Ourense
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-fin-ano-mugardos-ares-mugardos-2026-12-27@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:🏃 Carreira Fin Ano 2026 Mugardos Ares Mugardos
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-fin-ano-mugardos-ares-mugardos-2026-12-27
+LOCATION:Mugardos (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-nocturna-sada-ninguen-sen-nadal-2026-12-18@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:🏃 Carreira Nocturna Sada Ninguén Sen Nadal
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-nocturna-sada-ninguen-sen-nadal-2026-12-18
+LOCATION:Sada (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-nocturna-santyago10k-2027-05-29@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:🏃 Carreira Nocturna Santyago10k
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-nocturna-santyago10k-2027-05-29
+LOCATION:Santiago de Compostela (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-pedestre-popular-do-san-martino-2027-11-14@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:🏃 Carreira Pedestre Popular do San Martiño
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-pedestre-popular-do-san-martino-2027-11-14
+LOCATION:Ourense (Ourense
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-popular-sin-son-10k-2026-12-20@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:🏃 Carreira Popular Sin Son 10k
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-popular-sin-son-10k-2026-12-20
+LOCATION:Porto do Son (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-san-pedro-rocas-esgos-2027-06-13@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:🏃 Carreira San Pedro Rocas Esgos
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-san-pedro-rocas-esgos-2027-06-13
+LOCATION:Esgos (Ourense
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-san-silvestre-castrelo-mino-2026-12-31@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:🏃 Carreira San Silvestre Castrelo Miño
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-san-silvestre-castrelo-mino-2026-12-31
+LOCATION:Castrelo de Miño (Ourense
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-san-silvestre-no-corazon-galicia-chantada-2026-12-26@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:🏃 Carreira San Silvestre no Corazon Galicia Chantada
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-san-silvestre-no-corazon-galicia-chantada-2026-12-26
+LOCATION:Chantada (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreira-terra-do-queixo-2027-02-28@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:🏃 Carreira Terra do Queixo
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreira-terra-do-queixo-2027-02-28
+LOCATION:Arzúa (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-carreirado-apostolo-2027-07-17@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:🏃 Carreirado Apóstolo
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/carreirado-apostolo-2027-07-17
+LOCATION:A Laracha (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-correndo-no-camino-2027-09-25@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:🏃 Correndo no Camiño
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/correndo-no-camino-2027-09-25
+LOCATION:Pontevedra (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-costa-atlantica-mtb-tour-2027-04-02@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:🏃 Costa Atlantica Mtb Tour 2027
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/costa-atlantica-mtb-tour-2027-04-02
+LOCATION:Pontevedra (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-don-silvestre-rabadense-2026-12-31@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:🏃 Don Silvestre Rabadense
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/don-silvestre-rabadense-2026-12-31
+LOCATION:Rábade (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-edicion-os-10000-peregrinos-10k-deputacion-da-coruna-2027-03-14@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:🏃 Edición os 10000 Peregrinos 10k Deputación da Coruña
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/edicion-os-10000-peregrinos-10k-deputacion-da-coruna-2027-03-14
+LOCATION:Santiago de Compostela (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-edicion-samurai-xtreme-race-2027-07-04@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:🏃 Edicion Samurai Xtreme Race 2027
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/edicion-samurai-xtreme-race-2027-07-04
+LOCATION:As Pontes (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-gran-bikedada-irontrace-mtb-2027-02-28@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:🏃 Gran Bikedada 2027 Irontrace Mtb
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/gran-bikedada-irontrace-mtb-2027-02-28
+LOCATION:Galicia (Galicia
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-gran-premio-internacional-cantones-2027-06-12@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:🏃 Gran Premio Internacional Cantones
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/gran-premio-internacional-cantones-2027-06-12
+LOCATION:A Coruña (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-heroican-race-ribadeo-2027-06-27@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:🏃 Heroican Race Ribadeo 2027
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/heroican-race-ribadeo-2027-06-27
+LOCATION:Ribadeo (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-hybrid-league-a-costa-da-morte-2027-01-16@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:🏃 Hybrid League a Costa da Morte 2027
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/hybrid-league-a-costa-da-morte-2027-01-16
+LOCATION:Galicia (Galicia
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-laser-run-pontevedra-2026-12-27@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:🏃 Laser Run Pontevedra
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/laser-run-pontevedra-2026-12-27
+LOCATION:pontevedra (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-lugo-monumental-2026-12-20@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:🏃 Lugo Monumental
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/lugo-monumental-2026-12-20
+LOCATION:Lugo (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-media-maraton-e-10km-do-camino-ingles-2027-04-04@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:🏃 Media Maratón e 10km do Camiño Inglés
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/media-maraton-e-10km-do-camino-ingles-2027-04-04
+LOCATION:Ordes (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-media-maraton-entre-rias-2027-05-16@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:🏃 Media Maratón Entre Rías
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/media-maraton-entre-rias-2027-05-16
+LOCATION:O Grove (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-o-porrino-10k-2027-03-21@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:🏃 o Porriño 10k
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/o-porrino-10k-2027-03-21
+LOCATION:O Porriño (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-os-do-camino-2027-06-19@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:🏃 os do Camiño
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/os-do-camino-2027-06-19
+LOCATION:Palas de Rey (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-padron-10k-2027-01-30@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:🏃 Padrón 10k
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/padron-10k-2027-01-30
+LOCATION:Padrón (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-papanoelada-runners-vigo-2026-12-19@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:🏃 Papanoelada Runners Vigo
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/papanoelada-runners-vigo-2026-12-19
+LOCATION:Playa de Samil (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-ruta-do-nadal-btt-ribeira-2026-12-20@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:🏃 Ruta do Nadal Btt Ribeira
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/ruta-do-nadal-btt-ribeira-2026-12-20
+LOCATION:Ribeira (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-ruta-dos-lobos-a-fonsagrada-2027-04-10@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:🏃 Ruta dos Lobos a Fonsagrada
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/ruta-dos-lobos-a-fonsagrada-2027-04-10
+LOCATION:A Fonsagrada (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-san-silvestre-concello-monterroso-2026-12-27@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:🏃 San Silvestre Concello Monterroso
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/san-silvestre-concello-monterroso-2026-12-27
+LOCATION:Monterroso (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-san-silvestre-muradana-2026-12-26@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:🏃 San Silvestre Muradana
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/san-silvestre-muradana-2026-12-26
+LOCATION:Galicia (Galicia
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-san-silvestre-ourensa-2026-12-31@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:🏃 San Silvestre Ourensá
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/san-silvestre-ourensa-2026-12-31
+LOCATION:Ourense (Ourense
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-san-silvestre-silleda-2026-12-31@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:🏃 San Silvestre Silleda 2026
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/san-silvestre-silleda-2026-12-31
+LOCATION:Silleda (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-sestelo-clasica-alvaro-pino-2027-06-13@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:🏃 Sestelo Clásica Álvaro Pino 2027
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/sestelo-clasica-alvaro-pino-2027-06-13
+LOCATION:Ponteareas (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-ancares-mountain-trail-navia-suarna-2027-05-29@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:🏃 Ancares Mountain Trail Navia Suarna
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/ancares-mountain-trail-navia-suarna-2027-05-29
+LOCATION:Navia de Suarna (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-serres-uphill-trail-cova-da-bruxa-2027-04-24@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:🏃 Serres Uphill Trail Cova da Bruxa
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/serres-uphill-trail-cova-da-bruxa-2027-04-24
+LOCATION:Muros (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-trail-cova-da-bruxa-2027-03-28@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:🏃 Trail Cova da Bruxa
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/trail-cova-da-bruxa-2027-03-28
+LOCATION:Muros (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-trail-da-filloa-zas-2027-02-07@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:🏃 Trail da Filloa Zas 2027
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/trail-da-filloa-zas-2027-02-07
+LOCATION:Zas (A Coruña
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-trail-do-xures-2027-10-02@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+SUMMARY:🏃 Trail do Xurés
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/trail-do-xures-2027-10-02
+LOCATION:Muíños (Ourense
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-trail-dos-muinos-2027-05-22@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:🏃 Trail dos Muiños
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/trail-dos-muinos-2027-05-22
+LOCATION:Riotorto (Lugo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-trail-dos-penedos-2027-01-10@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:🏃 Trail dos Penedos
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/trail-dos-penedos-2027-01-10
+LOCATION:Castro Barreiro (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-trail-montana-manzaneda-serie-ouro-2027-09-12@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:🏃 Trail Montaña Manzaneda Serie Ouro
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/trail-montana-manzaneda-serie-ouro-2027-09-12
+LOCATION:Manzaneda (Ourense
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carrera-carreras-trail-vila-cuntis-2027-05-09@github.actions
+DTSTAMP:20261214T203532Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:🏃 Trail Vila Cuntis
+DESCRIPTION:Inscripcion e info: https://carrerasengalicia.com/carreras/trail-vila-cuntis-2027-05-09
+LOCATION:Cuntis (Pontevedra
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

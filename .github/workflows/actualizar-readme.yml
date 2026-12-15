@@ -1,0 +1,89 @@
+name: Actualizar README con horarios
+
+on:
+  push:
+    paths:
+      - '.github/workflows/*.yml'
+      - '.github/workflows/*.yaml'
+  workflow_dispatch:
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar tabla de horarios en README.md
+        run: |
+          python3 - << 'EOF'
+          import glob, re
+
+          dias = {"0":"Domingo","1":"Lunes","2":"Martes","3":"Miércoles","4":"Jueves","5":"Viernes","6":"Sábado","7":"Domingo","*":"Todos los días"}
+          meses = {"1":"enero","2":"febrero","3":"marzo","4":"abril","5":"mayo","6":"junio",
+                   "7":"julio","8":"agosto","9":"septiembre","10":"octubre","11":"noviembre","12":"diciembre"}
+
+          def traducir_cron(expr):
+              partes = expr.split()
+              if len(partes) != 5: return expr
+              m, h, dom, mes, dow = partes
+              if h.isdigit() and m.isdigit():
+                  hora = f"{int(h):02d}:{int(m):02d} UTC"
+              elif h.startswith("*/") and m.isdigit():
+                  hora = f"Cada {h[2:]} horas (minuto {int(m):02d})"
+              elif m.startswith("*/") and h == "*":
+                  hora = f"Cada {m[2:]} minutos"
+              else:
+                  hora = f"Minuto `{m}`, Hora `{h}` UTC"
+
+              if dom == "*" and mes == "*" and dow == "*":
+                  freq = "Diario" if not hora.startswith("Cada") else "Periódico"
+              elif mes != "*" and dom != "*":
+                  lista_meses = ", ".join(meses.get(x, x) for x in mes.split(","))
+                  freq = f"Anual ({dom} de {lista_meses})"
+              elif dow != "*":
+                  lista_dias = ", ".join(dias.get(d, d) for d in dow.split(","))
+                  freq = f"Semanal ({lista_dias})"
+              elif dom != "*":
+                  freq = f"Mensual (día {dom})"
+              else:
+                  freq = f"`{expr}`"
+              return f"{freq} — **{hora}**"
+
+          filas = [
+              "# 📋 Mis Alertas y Automatizaciones\n",
+              "> *Tabla generada automáticamente. Nota: en España peninsular suma **+1h en invierno** y **+2h en verano** a la hora UTC.*\n",
+              "| Archivo | Nombre del flujo | Frecuencia de ejecución |",
+              "| :--- | :--- | :--- |"
+          ]
+
+          archivos = sorted(glob.glob(".github/workflows/*.yml") + glob.glob(".github/workflows/*.yaml"))
+          for ruta in archivos:
+              with open(ruta, encoding="utf-8") as f:
+                  txt = f.read()
+              nombre_archivo = ruta.split("/")[-1]
+              m_name = re.search(r"^name:\s*(.+)$", txt, re.M)
+              nombre = m_name.group(1).strip().strip("\"'") if m_name else nombre_archivo
+              crons = re.findall(r"^\s*-\s*cron:\s*[\"']?([^\"'#\n]+)[\"']?", txt, re.M)
+              if crons:
+                  horarios = "<br>".join(traducir_cron(c.strip()) for c in crons)
+              elif re.search(r"^\s*push:", txt, re.M):
+                  horarios = "Automático al subir/editar archivos"
+              elif re.search(r"^\s*workflow_dispatch:", txt, re.M):
+                  horarios = "Solo manual"
+              else:
+                  horarios = "Por evento"
+              filas.append(f"| `{nombre_archivo}` | {nombre} | {horarios} |")
+
+          with open("README.md", "w", encoding="utf-8") as out:
+              out.write("\n".join(filas) + "\n")
+          EOF
+
+      - name: Guardar README actualizado
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualizar tabla de horarios en README" && git push)

@@ -1,0 +1,197 @@
+name: Generar Calendario Depor
+
+on:
+  schedule:
+    # Se ejecuta una vez a la semana: los martes a las 03:00 UTC (04:00 invierno / 05:00 verano en España)
+    - cron: '0 3 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar-ics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar calendarios/depor.ics (Todas las competiciones confirmadas a 30 dias)
+        run: |
+          mkdir -p calendarios
+          python3 - << 'EOF'
+          import urllib.request
+          import json
+          import os
+          import sys
+          import time
+          from datetime import datetime, timezone, timedelta
+          from zoneinfo import ZoneInfo
+
+          ID_DEPOR_ESPN = "90"
+          COMPETICIONES = [
+              ("all", "Fútbol"),
+              ("esp.1", "LaLiga"),
+              ("esp.2", "LaLiga Hypermotion"),
+              ("esp.copa_del_rey", "Copa del Rey"),
+              ("esp.super_cup", "Supercopa de España"),
+              ("uefa.champions", "Champions League"),
+              ("uefa.europa", "Europa League"),
+              ("uefa.europa.conf", "Conference League"),
+              ("uefa.super_cup", "Supercopa de Europa"),
+              ("fifa.cwc", "Mundial de Clubes"),
+              ("club.friendly", "Amistoso"),
+          ]
+
+          headers = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+              "Accept": "application/json"
+          }
+
+          def obtener_json(url):
+              for intento in range(2):
+                  try:
+                      req = urllib.request.Request(url, headers=headers)
+                      with urllib.request.urlopen(req, timeout=15) as resp:
+                          return json.loads(resp.read().decode("utf-8")), True
+                  except Exception as e:
+                      print(f"Aviso en consulta (intento {intento + 1}) {url}: {e}")
+                      if intento == 0:
+                          time.sleep(3)
+              return {}, False
+
+          ahora_madrid = datetime.now(ZoneInfo("Europe/Madrid"))
+          limite_madrid = ahora_madrid + timedelta(days=30)
+          eventos_unicos = {}
+          peticiones_ok = 0
+
+          # 1. Consultar schedule con fixture=true (partidos futuros) y sin parametro (por compatibilidad)
+          for slug, nombre_comp in COMPETICIONES:
+              for extra in ("?fixture=true", ""):
+                  url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/teams/{ID_DEPOR_ESPN}/schedule{extra}"
+                  data, ok = obtener_json(url)
+                  if ok and data:
+                      peticiones_ok += 1
+                      for ev in data.get("events", []):
+                          eid = str(ev.get("id", ""))
+                          if eid:
+                              league_name = ev.get("league", {}).get("name") or nombre_comp
+                              ev["_comp_nombre"] = league_name if slug == "all" else nombre_comp
+                              eventos_unicos[eid] = ev
+                  time.sleep(0.25)
+
+          # 2. Consultar tambien el endpoint directo del equipo (trae nextEvent con el siguiente partido)
+          url_team = f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/{ID_DEPOR_ESPN}"
+          data_team, ok_team = obtener_json(url_team)
+          if ok_team and data_team:
+              peticiones_ok += 1
+              for ev in data_team.get("team", {}).get("nextEvent", []):
+                  eid = str(ev.get("id", ""))
+                  if eid:
+                      league_name = ev.get("league", {}).get("name") or "Fútbol"
+                      ev["_comp_nombre"] = league_name
+                      eventos_unicos[eid] = ev
+
+          print(f"Total eventos brutos encontrados en ESPN: {len(eventos_unicos)}")
+
+          if peticiones_ok == 0:
+              print("ERROR: No se pudo conectar con ESPN. Se conserva el archivo calendarios/depor.ics anterior.")
+              sys.exit(0)
+
+          lineas = [
+              "BEGIN:VCALENDAR",
+              "VERSION:2.0",
+              "PRODID:-//RC Deportivo//Calendario Automatico//ES",
+              "CALSCALE:GREGORIAN",
+              "METHOD:PUBLISH",
+              "X-WR-CALNAME:RC Deportivo",
+              "X-WR-TIMEZONE:Europe/Madrid"
+          ]
+
+          dtstamp_actual = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+          guardados = 0
+
+          for eid, ev in sorted(eventos_unicos.items(), key=lambda x: x[1].get("date", "")):
+              fecha_iso = ev.get("date", "")
+              if not fecha_iso:
+                  continue
+
+              try:
+                  dt_utc = datetime.fromisoformat(fecha_iso.replace("Z", "+00:00")).astimezone(timezone.utc)
+                  dt_madrid = dt_utc.astimezone(ZoneInfo("Europe/Madrid"))
+              except Exception:
+                  continue
+
+              competiciones = ev.get("competitions", [])
+              comp = competiciones[0] if competiciones else {}
+
+              # Descartar partidos ya finalizados, aplazados, cancelados o sin hora fijada (TBD)
+              status_type = comp.get("status", {}).get("type", {})
+              estado_nombre = status_type.get("name", "")
+              if status_type.get("completed") is True or status_type.get("state") == "post":
+                  continue
+              if estado_nombre in ("STATUS_POSTPONED", "STATUS_CANCELED"):
+                  continue
+              if status_type.get("shortDetail") == "TBD":
+                  continue
+
+              if not (ahora_madrid - timedelta(hours=3) <= dt_madrid <= limite_madrid):
+                  continue
+
+              dt_fin_utc = dt_utc + timedelta(hours=2)
+
+              # Formato español: Local vs Visitante
+              competidores = comp.get("competitors", [])
+              local = next((c.get("team", {}).get("shortDisplayName") or c.get("team", {}).get("displayName") for c in competidores if c.get("homeAway") == "home"), "")
+              visitante = next((c.get("team", {}).get("shortDisplayName") or c.get("team", {}).get("displayName") for c in competidores if c.get("homeAway") == "away"), "")
+
+              if local and visitante:
+                  partido = f"{local} vs {visitante}"
+              else:
+                  partido = ev.get("name", "Partido RC Deportivo")
+
+              liga = ev.get("_comp_nombre", "Fútbol")
+              estadio = comp.get("venue", {}).get("fullName", "")
+              icono = "🏆" if any(k in liga.lower() for k in ["copa", "supercopa", "champions", "europa", "conference", "mundial", "cup"]) else "⚽"
+
+              lineas.extend([
+                  "BEGIN:VEVENT",
+                  f"UID:depor-{eid}@github.actions",
+                  f"DTSTAMP:{dtstamp_actual}",
+                  f"DTSTART:{dt_utc.strftime('%Y%m%dT%H%M%SZ')}",
+                  f"DTEND:{dt_fin_utc.strftime('%Y%m%dT%H%M%SZ')}",
+                  f"SUMMARY:{icono} {partido}",
+                  f"DESCRIPTION:{liga}",
+                  f"LOCATION:{estadio}",
+                  "STATUS:CONFIRMED",
+                  "BEGIN:VALARM",
+                  "TRIGGER:-PT30M",
+                  "ACTION:DISPLAY",
+                  f"DESCRIPTION:{icono} {partido} en 30 minutos",
+                  "END:VALARM",
+                  "END:VEVENT"
+              ])
+              guardados += 1
+              print(f"Guardado: {dt_madrid.strftime('%Y-%m-%d %H:%M')} -> {icono} {partido} ({liga})")
+
+          if guardados == 0 and os.path.exists("calendarios/depor.ics"):
+              with open("calendarios/depor.ics", encoding="utf-8") as f_ant:
+                  if "BEGIN:VEVENT" in f_ant.read():
+                      print("AVISO: 0 partidos confirmados devueltos. Se conserva el calendario anterior.")
+                      sys.exit(0)
+
+          lineas.append("END:VCALENDAR")
+          salto = chr(10)
+          contenido_ics = salto.join(lineas) + salto
+          with open("calendarios/depor.ics", "w", encoding="utf-8") as f:
+              f.write(contenido_ics)
+
+          print(f"Total eventos confirmados escritos en depor.ics: {guardados}")
+          EOF
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add calendarios/depor.ics
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualizar calendario Depor" && git push)
