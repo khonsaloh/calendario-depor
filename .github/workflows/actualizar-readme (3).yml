@@ -1,0 +1,129 @@
+name: Actualizar README con horarios
+
+on:
+  push:
+    paths:
+      - '.github/workflows/*.yml'
+      - '.github/workflows/*.yaml'
+      - '.github/workflows/*.disabled'
+      - '.github/workflows/*.bak'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar tabla de horarios e insignias en README.md
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - << 'EOF'
+          import glob, re, os
+          from urllib.parse import quote
+
+          repo = os.environ.get("REPO", "khonsaloh/mis-alertas")
+          dias = {
+              "0": "Domingo", "1": "Lunes", "2": "Martes", "3": "Miércoles",
+              "4": "Jueves", "5": "Viernes", "6": "Sábado", "7": "Domingo",
+              "*": "Todos los días"
+          }
+          meses = {
+              "1": "enero", "2": "febrero", "3": "marzo", "4": "abril",
+              "5": "mayo", "6": "junio", "7": "julio", "8": "agosto",
+              "9": "septiembre", "10": "octubre", "11": "noviembre", "12": "diciembre"
+          }
+
+          def formatear_dias(dow):
+              if "-" in dow and "," not in dow:
+                  inicio, fin = dow.split("-", 1)
+                  return f"{dias.get(inicio, inicio)} a {dias.get(fin, fin)}"
+              return ", ".join(dias.get(d, d) for d in dow.split(","))
+
+          def traducir_cron(expr):
+              partes = expr.split()
+              if len(partes) != 5:
+                  return expr
+              m, h, dom, mes, dow = partes
+              if h.isdigit() and m.isdigit():
+                  hora = f"{int(h):02d}:{int(m):02d} UTC"
+              elif h.startswith("*/") and m.isdigit():
+                  hora = f"Cada {h[2:]} horas (minuto {int(m):02d})"
+              elif m.startswith("*/") and h == "*":
+                  hora = f"Cada {m[2:]} minutos"
+              else:
+                  hora = f"Minuto `{m}`, Hora `{h}` UTC"
+
+              if dom == "*" and mes == "*" and dow == "*":
+                  freq = "Diario" if not hora.startswith("Cada") else "Periódico"
+              elif mes != "*" and dom != "*":
+                  lista_meses = ", ".join(meses.get(x, x) for x in mes.split(","))
+                  freq = f"Anual ({dom} de {lista_meses})"
+              elif dow != "*":
+                  freq = f"Semanal ({formatear_dias(dow)})"
+              elif dom != "*":
+                  freq = f"Mensual (día {dom})"
+              else:
+                  freq = f"`{expr}`"
+              return f"{freq} — **{hora}**"
+
+          filas = [
+              "# 📋 Mis Alertas y Automatizaciones\n",
+              "> *Tabla generada automáticamente al modificar workflows. En España peninsular suma **+1h en invierno** y **+2h en verano** a la hora UTC.*\n",
+              "| Archivo | Nombre del flujo | Estado en vivo | Frecuencia de ejecución |",
+              "| :--- | :--- | :--- | :--- |"
+          ]
+
+          activos = sorted(glob.glob(".github/workflows/*.yml") + glob.glob(".github/workflows/*.yaml"))
+          for ruta in activos:
+              with open(ruta, encoding="utf-8") as f:
+                  txt = f.read()
+              nombre_archivo = os.path.basename(ruta)
+              archivo_codificado = quote(nombre_archivo)
+              m_name = re.search(r"^name:\s*(.+)$", txt, re.M)
+              nombre = m_name.group(1).strip().strip("\"'") if m_name else nombre_archivo
+
+              badge_url = f"https://github.com/{repo}/actions/workflows/{archivo_codificado}/badge.svg"
+              actions_url = f"https://github.com/{repo}/actions/workflows/{archivo_codificado}"
+              badge_md = f"[![Estado]({badge_url})]({actions_url})"
+
+              crons = re.findall(r"^\s*-\s*cron:\s*[\"']?([^\"'#\n]+)[\"']?", txt, re.M)
+              if crons:
+                  horarios = "<br>".join(traducir_cron(c.strip()) for c in crons)
+              elif re.search(r"^\s*push:", txt, re.M):
+                  horarios = "Automático al subir/editar archivos"
+              elif re.search(r"^\s*workflow_dispatch:", txt, re.M):
+                  horarios = "Solo manual"
+              else:
+                  horarios = "Por evento"
+
+              filas.append(f"| `{nombre_archivo}` | {nombre} | {badge_md} | {horarios} |")
+
+          desactivados = sorted(glob.glob(".github/workflows/*.disabled") + glob.glob(".github/workflows/*.bak"))
+          if desactivados:
+              filas.append("\n## ⏸️ Flujos pausados\n")
+              filas.append("| Archivo | Nombre del flujo |")
+              filas.append("| :--- | :--- |")
+              for ruta in desactivados:
+                  with open(ruta, encoding="utf-8") as f:
+                      txt = f.read()
+                  nombre_archivo = os.path.basename(ruta)
+                  m_name = re.search(r"^name:\s*(.+)$", txt, re.M)
+                  nombre = m_name.group(1).strip().strip("\"'") if m_name else nombre_archivo
+                  filas.append(f"| `{nombre_archivo}` | {nombre} |")
+
+          with open("README.md", "w", encoding="utf-8") as out:
+              out.write("\n".join(filas) + "\n")
+          EOF
+
+      - name: Guardar README actualizado
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualizar tabla e insignias en README" && git push)
