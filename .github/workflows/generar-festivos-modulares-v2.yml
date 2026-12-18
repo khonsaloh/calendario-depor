@@ -19,9 +19,10 @@ jobs:
         run: |
           mkdir -p calendarios
           chmod +x scripts/festivos_modular.sh
-          ./scripts/festivos_modular.sh "calendarios/semana_santa.ics" "Semana Santa" -v -p -l 10
-          ./scripts/festivos_modular.sh "calendarios/carnaval.ics" "Carnaval" -c -l 10
-          ./scripts/festivos_modular.sh "calendarios/fiestas_locales.ics" "Fiestas Locales" -a -m -l 10
+          # ./scripts/festivos_modular.sh "calendarios/semana_santa.ics" "Semana Santa" -v -p -l 10
+          # ./scripts/festivos_modular.sh "calendarios/carnaval.ics" "Carnaval" -c 
+          # ./scripts/festivos_modular.sh "calendarios/fiestas_locales.ics" "Fiestas Locales" -a -m -l 10
+          ./festivos_modular.sh dinamicos.ics "Festivos Dinamicos" -c -a -n
 
       - name: Guardar archivos en GitHub
         run: |
