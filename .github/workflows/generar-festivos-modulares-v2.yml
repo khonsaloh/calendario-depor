@@ -19,7 +19,7 @@ jobs:
         run: |
           mkdir -p calendarios
           chmod +x scripts/festivos_modular.sh
-          ./scripts/festivos_modular.sh "calendarios/dinamicos.ics" "Festivos Dinamicos" -c -a -n
+          ./scripts/festivos_modular.sh "calendarios/dinamicos.ics" "Festivos Dinamicos" -cansfb
 
       - name: Guardar archivos en GitHub
         run: |
